@@ -71,6 +71,24 @@ USER QUESTION:
 Answer using the rules above. Do not mention facts that are not supported by the verified context."""
 
 
+def _with_project_catalogue(question: str, results: list[dict[str, str]]) -> tuple[str, list[str]]:
+    context = "\n\n".join(f"SOURCE: {item['source']}\n{item['content']}" for item in results)
+    sources = [item["source"] for item in results]
+    asks_for_project_list = (
+        re.search(r"\b(list|all|every|show|name|which|what are)\b", question.lower())
+        and re.search(r"\b(projects?|portfolio)\b", question.lower())
+    )
+    project_catalogue = KNOWLEDGE_DIR / "projects.md"
+    if asks_for_project_list and project_catalogue.is_file():
+        context += (
+            "\n\nSOURCE: knowledge/projects.md (complete approved project catalogue)\n"
+            + project_catalogue.read_text(encoding="utf-8")
+        )
+        if "knowledge/projects.md" not in sources:
+            sources.append("knowledge/projects.md")
+    return context, sources
+
+
 @app.get("/")
 async def root() -> dict[str, str]:
     return {
@@ -107,55 +125,39 @@ async def chat_endpoint(request: Request, payload: ChatRequest) -> dict:
         results = store.search(query_embedding, payload.top_k or settings.top_k)
         # Filter weak semantic matches so unrelated chunks are less likely to mislead the model.
         results = [item for item in results if float(item.get("score", 0.0)) >= 0.25]
-        context = "\n\n".join(f"SOURCE: {item['source']}\n{item['content']}" for item in results)
-        asks_for_project_list = (
-            re.search(r"\b(list|all|every|show|name|which|what are)\b", payload.message.lower())
-            and re.search(r"\b(projects?|portfolio)\b", payload.message.lower())
-        )
-        project_catalogue = KNOWLEDGE_DIR / "projects.md"
-        if asks_for_project_list and project_catalogue.is_file():
-            catalogue_text = project_catalogue.read_text(encoding="utf-8")
-            context += f"\n\nSOURCE: knowledge/projects.md (complete approved project catalogue)\n{catalogue_text}"
+        context, sources = _with_project_catalogue(payload.message, results)
         prompt = _prompt(payload.message, context, payload.interview_mode)
         answer = await chat(prompt, settings.chat_model, settings.ollama_url)
-        return {"answer": answer, "sources": [item["source"] for item in results], "mode": "local"}
+        return {"answer": answer, "sources": sources, "mode": "local"}
     except Exception as local_exc:
-        # Hosted Render has no Ollama daemon by default. Fall back to the configured online provider.
-        if settings.llm_provider.lower() != "openrouter" or not settings.llm_api_key:
+        # Hosted Render has no Ollama daemon by default. Fall back to Groq when configured.
+        if settings.llm_provider.lower() != "groq" or not settings.llm_api_key:
             raise HTTPException(
                 status_code=503,
-                detail="Local Ollama is unavailable and no online provider is configured. Use /chat/online after configuring KRAVERSE_LLM_API_KEY.",
+                detail="Local Ollama is unavailable and Groq is not configured. Set KRAVERSE_LLM_API_KEY to enable the Groq fallback.",
             ) from local_exc
         try:
             results = retrieve(payload.message, payload.top_k or settings.top_k)
-            context = "\n\n".join(f"SOURCE: {item['source']}\n{item['content']}" for item in results)
-            asks_for_project_list = (
-                re.search(r"\b(list|all|every|show|name|which|what are)\b", payload.message.lower())
-                and re.search(r"\b(projects?|portfolio)\b", payload.message.lower())
-            )
-            project_catalogue = KNOWLEDGE_DIR / "projects.md"
-            if asks_for_project_list and project_catalogue.is_file():
-                catalogue_text = project_catalogue.read_text(encoding="utf-8")
-                context += f"\n\nSOURCE: knowledge/projects.md (complete approved project catalogue)\n{catalogue_text}"
+            context, sources = _with_project_catalogue(payload.message, results)
             prompt = _prompt(payload.message, context, payload.interview_mode)
             answer = await chat_online(prompt, settings.llm_api_key, settings.llm_model, settings.llm_base_url)
-            return {"answer": answer, "sources": [item["source"] for item in results], "mode": "online-fallback", "model": settings.llm_model}
+            return {"answer": answer, "sources": sources, "mode": "online-fallback", "model": settings.llm_model}
         except Exception as online_exc:
-            raise HTTPException(status_code=502, detail="Local Ollama is unavailable and the online AI provider failed. Check provider configuration and logs.") from online_exc
+            raise HTTPException(status_code=502, detail="Local Ollama is unavailable and the Groq AI provider failed. Check the Groq API key, model, and backend logs.") from online_exc
 
 
 @app.post("/chat/online")
 async def online_chat_endpoint(request: Request, payload: ChatRequest) -> dict:
     _check_rate_limit(request)
-    if settings.llm_provider.lower() != "openrouter":
+    if settings.llm_provider.lower() != "groq":
         raise HTTPException(status_code=503, detail=f"Unsupported online provider: {settings.llm_provider}")
     if not settings.llm_api_key:
-        raise HTTPException(status_code=503, detail="Online provider is not configured")
+        raise HTTPException(status_code=503, detail="Groq is not configured. Set KRAVERSE_LLM_API_KEY on the backend.")
     try:
         results = retrieve(payload.message, payload.top_k or settings.top_k)
-        context = "\n\n".join(f"SOURCE: {item['source']}\n{item['content']}" for item in results)
+        context, sources = _with_project_catalogue(payload.message, results)
         prompt = _prompt(payload.message, context, payload.interview_mode)
         answer = await chat_online(prompt, settings.llm_api_key, settings.llm_model, settings.llm_base_url)
-        return {"answer": answer, "sources": [item["source"] for item in results], "mode": "online", "model": settings.llm_model}
+        return {"answer": answer, "sources": sources, "mode": "online", "model": settings.llm_model}
     except Exception as exc:
-        raise HTTPException(status_code=502, detail="Online AI request failed") from exc
+        raise HTTPException(status_code=502, detail="Groq AI request failed") from exc

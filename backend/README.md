@@ -34,10 +34,21 @@ python scripts/ingest.py C:\path\to\project
 
 6. POST questions to `/chat`.
 
-## Online fallback
+## Online Groq provider
 
-KraVerse AI can use OpenRouter's OpenAI-compatible API as an online fallback. Set `KRAVERSE_OPENROUTER_API_KEY` and optionally change `KRAVERSE_OPENROUTER_MODEL`. The default `openrouter/free` router selects from currently available free models.
+The hosted backend uses Groq's OpenAI-compatible Chat Completions API with the same model used by MedRAG-X: `openai/gpt-oss-120b`.
 
-POST questions to `/chat/online`.
+Set these variables in the backend environment (Render for the deployed API):
 
-Never commit API keys. Do not index `.env` files, credentials, secrets, or private repositories you do not want exposed.
+```text
+KRAVERSE_LLM_PROVIDER=groq
+KRAVERSE_LLM_API_KEY=your_groq_api_key
+KRAVERSE_LLM_MODEL=openai/gpt-oss-120b
+KRAVERSE_LLM_BASE_URL=https://api.groq.com/openai/v1
+```
+
+Create a key at https://console.groq.com/keys. Keep it secret and never commit it. The key stays on the backend; it is never sent to the portfolio frontend.
+
+POST questions to `/chat/online`. The `/chat` route first attempts local Ollama + semantic SQLite retrieval and falls back to Groq if local Ollama is unavailable and the Groq key is configured.
+
+Never index `.env` files, credentials, secrets, or private repository contents.

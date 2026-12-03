@@ -9,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from .config import settings
-from .knowledge import KNOWLEDGE_DIR, retrieve
+from .knowledge import KNOWLEDGE_DIR, knowledge_status, retrieve
 from .ollama import chat
 from .online import chat_online
 from .rag import RAGStore, ollama_embed
@@ -105,7 +105,7 @@ async def health() -> dict[str, str]:
     return {"status": "ok", "mode": "local+online", "provider": settings.llm_provider}
 
 
-@app.get("/health/ollama")
+@app.get("/knowledge/status")\nasync def knowledge_status_endpoint() -> dict:\n    """Return safe counts for the currently loaded personal knowledge base."""\n    return knowledge_status()\n\n\n@app.get("/health/ollama")
 async def ollama_health() -> dict[str, str]:
     import httpx
     try:

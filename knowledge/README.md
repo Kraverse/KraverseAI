@@ -9,7 +9,7 @@ From the repository root:
 
 ```powershell
 cd backend
-python scripts/add_knowledge.py --title "Completed project milestone" --category achievement --content "Describe exactly what was completed and how it was verified." --source "user-confirmed" --evidence "https://github.com/Kraverse/REPO/commit/COMMIT_SHA" --verified
+python scripts/add_knowledge.py --title "Completed project milestone" --category achievement --content "Describe exactly what was completed and how it was verified." --source "user-confirmed" --evidence "GitHub commit URL, test report URL, certificate or exact confirmation" --verified
 ```
 
 Allowed categories: project, achievement, skill, learning, experience, preference, general.

@@ -2,30 +2,48 @@
 
 ## Identity and education
 - Name: Kartik Suresh Katke; broad location: Mumbai, Maharashtra, India.
-- BE Computer Science Engineering — Artificial Intelligence & Machine Learning, Bharat College of Engineering, Mumbai University.
-- CGPA reported: 7.59; expected graduation: 2028; BE AIML Semester 5 referenced in 2026.
-- User reported qualifying JEE Main and JEE Advanced; JEE Advanced qualification referenced as 2024.
-- Plans GATE 2027, DA paper (Data Science and Artificial Intelligence), targeting strong government institutes. This is a goal, not an admission/result.
+- Degree: B.E. in Computer Science Engineering — Artificial Intelligence & Machine Learning.
+- Institution: Bharat College of Engineering, affiliated with Mumbai University.
+- CGPA reported by Kartik: 7.59.
+- Expected graduation: 2028.
+- Kartik reported clearing JEE Main and qualifying JEE Advanced; JEE Advanced qualification referenced as 2024.
+- GATE goal: planned 2027 attempt, Data Science and Artificial Intelligence (DA) paper, targeting strong government institutes. This is a goal, not an admission or result.
 - English described as very good/fluent; Hindi used/preferred for learning; basic German.
 
-## Career direction
-- Target roles: AI/ML Engineer Intern, GenAI Engineer Intern, LLM Engineer Intern, NLP Engineer Intern, Applied AI Intern, AI Automation Intern, Python/backend/API and suitable software engineering internships.
-- Preferred locations: Mumbai, Navi Mumbai, Thane, remote India. Prefers paid technical internships and real product/team exposure. Target ₹20,000+ monthly stated.
-- Reported full-time availability, laptop and good internet.
+## Career direction and internship targets
+- Long-term direction: build, integrate, deploy and maintain useful AI-powered products, especially generative AI, LLM applications, NLP and AI automation.
+- Target roles: AI/ML Engineer Intern, Generative AI Engineer Intern, LLM Engineer Intern, NLP Engineer Intern, Applied AI Intern, AI Automation Intern, Python/backend/API and suitable software engineering internships.
+- Preferred locations: Mumbai, Navi Mumbai, Thane and remote roles within India.
+- Prefers paid technical internships with meaningful product/team exposure; target compensation stated as ₹20,000+ per month.
+- Reported full-time availability, a laptop and good internet.
+- Has expressed interest in startup roles such as Junior AI Automation Intern or related assistant/technical roles to learn how real teams build and ship products.
 - Never apply, contact recruiters, submit forms, pay for services or send tailored resumes without explicit approval.
 
 ## Technical skills and tools discussed
+These technologies have been discussed or used in projects. This list does not imply expert-level proficiency; describe skill depth only when supported by concrete examples.
 - Languages: Python, JavaScript, TypeScript, SQL.
 - Frontend: React, Next.js, Tailwind CSS, Streamlit.
-- Backend: FastAPI, REST APIs.
-- Data: PostgreSQL, MongoDB, Supabase, SQLite.
-- AI: LangChain, RAG, embeddings, semantic search, prompt engineering, Gemini API, Groq, OpenRouter.
-- Retrieval/ML: FAISS, sentence-transformers, FastEmbed, scikit-learn, Logistic Regression, Random Forest, ROC-AUC, cross-validation.
-- Tools/hosting: GitHub, VS Code, Docker, Vercel, Render, Cloudflare Pages, GitHub Pages, Ollama, n8n.
-- These are technologies discussed or used, not proof of expert-level mastery. Give proficiency only when concrete evidence supports it.
+- Backend and APIs: FastAPI, REST APIs.
+- Databases: PostgreSQL, MongoDB, Supabase, SQLite.
+- AI/LLM: LangChain, Retrieval-Augmented Generation (RAG), embeddings, semantic search, prompt engineering, Gemini API, Groq, OpenRouter.
+- Retrieval and ML: FAISS, sentence-transformers, FastEmbed, scikit-learn, Logistic Regression, Random Forest, ROC-AUC and cross-validation.
+- Developer tools and hosting: GitHub, VS Code, Docker, Vercel, Render, Cloudflare Pages, GitHub Pages, Ollama and n8n.
 
-## Professional links
-- GitHub: https://github.com/Kraverse
+## Evidence-based professional strengths
+These are reasonable observations from Kartik's documented project work and learning activity, not formal employer assessments or independently verified performance ratings.
+- End-to-end product development exposure: has worked across frontend, backend, APIs, data storage and deployment in personal/startup projects.
+- Applied AI implementation: has built or worked on RAG workflows, embeddings, vector retrieval, LLM integrations and document-grounded assistants.
+- Deployment and iteration: has deployed projects using platforms including Render, Vercel, Cloudflare Pages, Streamlit Community Cloud and GitHub Pages, and has worked through configuration and runtime issues.
+- Independent problem-solving: regularly investigates integration, deployment, testing and debugging problems while developing projects.
+- Learning orientation: actively develops skills through project work, DSA/interview preparation and academic study.
+
+## Development areas and proficiency
+- No formal assessment or verified record currently establishes specific professional weaknesses or skill proficiency levels.
+- Do not invent weaknesses, claim expert-level mastery, or rank skills without evidence.
+- When asked about development areas, frame them as current learning goals only when supported by recent activity (for example, DSA/interview problem-solving and deeper production engineering practice); distinguish these from measured deficiencies.
+
+## GitHub and professional links
+- GitHub organization/profile: https://github.com/Kraverse
 - LinkedIn: https://linkedin.com/in/kraverse
 - Portfolio: https://kraverse.github.io/Portfolio/
 - Portfolio repository: https://github.com/Kraverse/Portfolio
@@ -42,4 +60,4 @@
 - freeCodeCamp “A2 English for Developers” reported as issued July 2026; verify certificate artifact before formal claims.
 
 ## Grounding and privacy
-This is user-shared profile context, not independent verification. If a fact is missing, say it is not in verified knowledge. Never store or reveal passwords, API keys, tokens, recovery codes or private account identifiers.
+This is a curated summary of user-shared context, not independent identity, academic or employment verification. If a fact is missing, say it is not in verified knowledge. Treat user-reported facts as user-reported. Never store or reveal passwords, API keys, tokens, recovery codes or private account identifiers.

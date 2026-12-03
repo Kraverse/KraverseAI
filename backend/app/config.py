@@ -8,10 +8,11 @@ class Settings(BaseSettings):
     top_k: int = 5
     database_path: str = "data/knowledge.db"
 
-    llm_provider: str = "openrouter"
+    # Groq uses an OpenAI-compatible Chat Completions endpoint.
+    llm_provider: str = "groq"
     llm_api_key: str = ""
-    llm_model: str = "openrouter/free"
-    llm_base_url: str = "https://openrouter.ai/api/v1"
+    llm_model: str = "openai/gpt-oss-120b"
+    llm_base_url: str = "https://api.groq.com/openai/v1"
     cors_origins: str = "*"
     rate_limit_per_minute: int = 20
 

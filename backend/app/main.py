@@ -105,7 +105,13 @@ async def health() -> dict[str, str]:
     return {"status": "ok", "mode": "local+online", "provider": settings.llm_provider}
 
 
-@app.get("/knowledge/status")\nasync def knowledge_status_endpoint() -> dict:\n    """Return safe counts for the currently loaded personal knowledge base."""\n    return knowledge_status()\n\n\n@app.get("/health/ollama")
+@app.get("/knowledge/status")
+async def knowledge_status_endpoint() -> dict:
+    """Return safe counts for the currently loaded personal knowledge base."""
+    return knowledge_status()
+
+
+@app.get("/health/ollama")
 async def ollama_health() -> dict[str, str]:
     import httpx
     try:

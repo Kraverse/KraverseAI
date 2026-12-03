@@ -99,7 +99,7 @@ def load_documents() -> list[dict[str, str]]:
             except OSError:
                 continue
             if content:
-                documents.append({"source": str(path.relative_to(ROOT)), "content": content})
+                documents.append({"source": str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else path.name, "content": content})
     documents.extend(_verified_updates())
     return documents
 

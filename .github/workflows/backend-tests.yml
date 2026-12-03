@@ -33,4 +33,4 @@ jobs:
           pip install -r backend/requirements.txt pytest
       - name: Run backend tests
         working-directory: backend
-        run: pytest -q
+        run: python -m pytest -q

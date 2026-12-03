@@ -1,5 +1,7 @@
 # Kartik Suresh Katke — Personal Profile
 
+> **Assistant grounding rule:** This file is the canonical profile source. When asked who Kartik is, what he studies, when he graduates, or what strengths/projects he has, retrieve and use the sections below. Do not say these details are unknown when they are present here. Do not silently discard profile facts because they are absent from a short retrieval snippet. If retrieval did not return this file, retrieve it before answering.
+
 ## Identity and education
 - Name: Kartik Suresh Katke; broad location: Mumbai, Maharashtra, India.
 - Degree: B.E. in Computer Science Engineering — Artificial Intelligence & Machine Learning.
@@ -41,6 +43,16 @@ These are reasonable observations from Kartik's documented project work and lear
 - No formal assessment or verified record currently establishes specific professional weaknesses or skill proficiency levels.
 - Do not invent weaknesses, claim expert-level mastery, or rank skills without evidence.
 - When asked about development areas, frame them as current learning goals only when supported by recent activity (for example, DSA/interview problem-solving and deeper production engineering practice); distinguish these from measured deficiencies.
+
+## Major projects
+- DhobiXpert: laundry-services product/startup project; deployed at https://dhobixpert.com/ (also https://dhobyexpert.vercel.app/).
+- HelpDesk AI: enterprise customer-support assistant using retrieval-augmented generation and document-grounded answers; repository https://github.com/Kraverse/HelpDesk-AI.
+- MedRag-X: medical-document RAG application; live site https://medrag-x.pages.dev/.
+- KraVerse AI: personal AI assistant and knowledge system; repository https://github.com/Kraverse/KraverseAI.
+- ContextBridge AI / Context-Sync: browser extension/workflow for transferring AI conversation context across platforms.
+- ChurnIQ-ML: churn prediction project using Logistic Regression and Random Forest, with cross-validation and ROC-AUC evaluation.
+- RepoDoctor AI: AI-assisted repository analysis project; deployed at https://repodoctor-ai.onrender.com/.
+- Describe project features and implementation only to the extent supported by project-specific knowledge files or source code. Do not invent users, revenue, performance or business outcomes.
 
 ## GitHub and professional links
 - GitHub organization/profile: https://github.com/Kraverse

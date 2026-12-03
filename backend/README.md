@@ -1,54 +1,18 @@
 # KraVerse AI backend
 
-## Local/offline
+## Verified knowledge updates
+From the repository root, run this append-only CLI:
 
-Uses Ollama for chat and embeddings and SQLite for the local RAG store.
-
-1. Install Python 3.11+ and Ollama.
-2. Pull models:
-
-```bash
-ollama pull llama3.2:3b
-ollama pull nomic-embed-text
+```powershell
+cd backend
+python scripts/add_knowledge.py --title "Completed project milestone" --category achievement --content "What changed, with measurable facts only." --source "user-confirmed" --evidence "GitHub commit URL, test report URL, or exact user confirmation" --verified
 ```
 
-3. Install dependencies:
+Categories: project, achievement, skill, learning, experience, preference, general. The command requires explicit `--verified`, a source and evidence reference. It rejects likely credential strings. Review `knowledge/updates.jsonl` before committing. The online retriever only uses records with status `verified` and all provenance fields.
 
-```bash
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-```
+## Local project source indexing
+`python scripts/ingest.py <project-directory>` indexes selected local source files into SQLite using Ollama embeddings. This is separate from the personal facts knowledge base.
 
-4. Start the API:
-
-```bash
-uvicorn app.main:app --reload
-```
-
-5. Index a project:
-
-```bash
-python scripts/ingest.py C:\path\to\project
-```
-
-6. POST questions to `/chat`.
-
-## Online Groq provider
-
-The hosted backend uses Groq's OpenAI-compatible Chat Completions API with the same model used by MedRAG-X: `openai/gpt-oss-120b`.
-
-Set these variables in the backend environment (Render for the deployed API):
-
-```text
-KRAVERSE_LLM_PROVIDER=groq
-KRAVERSE_LLM_API_KEY=your_groq_api_key
-KRAVERSE_LLM_MODEL=openai/gpt-oss-120b
-KRAVERSE_LLM_BASE_URL=https://api.groq.com/openai/v1
-```
-
-Create a key at https://console.groq.com/keys. Keep it secret and never commit it. The key stays on the backend; it is never sent to the portfolio frontend.
-
-POST questions to `/chat/online`. The `/chat` route first attempts local Ollama + semantic SQLite retrieval and falls back to Groq if local Ollama is unavailable and the Groq key is configured.
-
-Never index `.env` files, credentials, secrets, or private repository contents.
+## Runtime
+Run from the repository root:
+`uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT`
